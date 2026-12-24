@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seduce & Destroy (S&D) — 25 Years of Fantasy Football</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            slatebg: '#0f172a',
+            cardbg: '#1e293b',
+            gold: '#f59e0b',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    /* Hide scrollbar on horizontal pill strips while allowing scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0f172a] text-slate-100 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Sticky Header & Navigation -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#0f172a]/90 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:py-4">
+        <!-- Brand / League Identity -->
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 shadow-lg shadow-amber-500/20">
+            <!-- Trophy SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg font-extrabold tracking-tight text-white sm:text-xl">SEDUCE &amp; DESTROY</h1>
+              <span class="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-400">Est. 2001</span>
+            </div>
+            <p class="text-xs font-medium text-slate-400">25 Seasons &bull; 10 Teams &bull; Official Hall of Fame</p>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" aria-label="Primary Navigation">
+          <button data-tab="champions" class="nav-tab whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:text-sm bg-amber-500 text-slate-950 shadow-sm">
+            Hall of Champions
+          </button>
+          <button data-tab="owners" class="nav-tab whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:text-sm text-slate-300 hover:bg-slate-800 hover:text-white">
+            Leaderboard &amp; Owners
+          </button>
+          <button data-tab="archives" class="nav-tab whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:text-sm text-slate-300 hover:bg-slate-800 hover:text-white">
+            Archives (2007–2025)
+          </button>
+          <button data-tab="lore" class="nav-tab whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:text-sm text-slate-300 hover:bg-slate-800 hover:text-white">
+            Constitution &amp; Lore
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+
+    <!-- ==========================================
+         TAB 1: OVERVIEW / HALL OF CHAMPIONS
+         ========================================== -->
+    <section id="tab-champions" class="tab-panel fade-in space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-2xl border border-slate-700/70 bg-gradient-to-br from-[#1e293b] via-[#0f172a] to-[#1e293b] p-6 shadow-2xl sm:p-8 lg:p-10">
+        <div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-amber-500/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl"></div>
+        <div class="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-2xl space-y-3">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              Quarter-Century Archive (2001–2025)
+            </span>
+            <h2 class="text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
+              25 Years of <span class="text-amber-400">Seduce &amp; Destroy</span>
+            </h2>
+            <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+              From the early ESPN t-shirt days and the CBS Sportsline era to the 2021 draft-night exodus back to ESPN—every championship, dynasty, and infamous scandal preserved in one place.
+            </p>
+          </div>
+          <!-- KPI Stat Grid -->
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 lg:gap-4 shrink-0">
+            <div class="rounded-xl border border-slate-700/60 bg-slate-900/70 p-4 text-center">
+              <div class="text-2xl font-black text-amber-400 sm:text-3xl">25</div>
+              <div class="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Seasons</div>
+            </div>
+            <div class="rounded-xl border border-slate-700/60 bg-slate-900/70 p-4 text-center">
+              <div class="text-2xl font-black text-white sm:text-3xl">10</div>
+              <div class="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Active Teams</div>
+            </div>
+            <div class="rounded-xl border border-slate-700/60 bg-slate-900/70 p-4 text-center">
+              <div class="text-2xl font-black text-emerald-400 sm:text-3xl">5</div>
+              <div class="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">3-Time Champs</div>
+            </div>
+            <div class="rounded-xl border border-slate-700/60 bg-slate-900/70 p-4 text-center">
+              <div class="text-2xl font-black text-sky-400 sm:text-3xl">$500</div>
+              <div class="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Annual Pot</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reigning Champion Spotlight -->
+      <div class="rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-500/15 via-[#1e293b] to-[#1e293b] p-5 sm:p-6">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-center gap-4">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-400 ring-1 ring-amber-500/40">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-widest text-amber-400">2025 Reigning Champion</div>
+              <h3 class="text-xl font-black text-white sm:text-2xl">Jade Van Doren &mdash; <span class="text-slate-300 font-semibold">Ven Francisco Vagerators</span></h3>
+              <p class="mt-0.5 text-sm text-slate-400">8-5 Regular Season &bull; Def. Jan Zeman (8-5) &bull; 2nd Career S&amp;D Title (2012, 2025)</p>
+            </div>
+          </div>
+          <button onclick="viewSeason('2025')" class="self-start rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950 sm:self-center">
+            View 2025 Standings &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Bar for Hall of Champions -->
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h3 class="text-xl font-bold text-white">Hall of Champions (2001–2025)</h3>
+          <p class="text-xs text-slate-400">Every season's title holder, platform era, and finals notes</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            id="champ-search"
+            type="text"
+            placeholder="Filter by owner, year, or note..."
+            class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none sm:w-56"
+          />
+          <select id="champ-era-filter" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-200 focus:border-amber-500 focus:outline-none">
+            <option value="ALL">All Eras</option>
+            <option value="ESPN">ESPN Eras (01–06, 21–25)</option>
+            <option value="CBS">CBS Sportsline (07–19)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Hall of Champions Table -->
+      <div class="overflow-hidden rounded-2xl border border-slate-700/70 bg-[#1e293b] shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-slate-700/80 bg-slate-900/70 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <th class="px-4 py-3.5 sm:px-6">Year</th>
+                <th class="px-4 py-3.5 sm:px-6">Champion</th>
+                <th class="px-4 py-3.5 sm:px-6">Platform</th>
+                <th class="px-4 py-3.5 sm:px-6">Finals / Season Notes</th>
+                <th class="px-4 py-3.5 text-right sm:px-6">Archive</th>
+              </tr>
+            </thead>
+            <tbody id="champions-tbody" class="divide-y divide-slate-800/80">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 2: ALL-TIME LEADERBOARD & OWNERS
+         ========================================== -->
+    <section id="tab-owners" class="tab-panel hidden fade-in space-y-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 class="text-2xl font-black tracking-tight text-white">All-Time Title Leaderboard &amp; Owners</h2>
+          <p class="text-sm text-slate-400">11 managers across 25 seasons — remarkably balanced with five owners tied at 3 titles each.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-owner-filter="ALL" class="owner-filter-btn rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950">All (11)</button>
+          <button data-owner-filter="3" class="owner-filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-800">3 Titles (5)</button>
+          <button data-owner-filter="2" class="owner-filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-800">2 Titles (3)</button>
+          <button data-owner-filter="0-1" class="owner-filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-800">0–1 Titles (3)</button>
+        </div>
+      </div>
+
+      <!-- Owner Cards Grid -->
+      <div id="owners-grid" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 3: SEASON-BY-SEASON ARCHIVES (2007–2025)
+         ========================================== -->
+    <section id="tab-archives" class="tab-panel hidden fade-in space-y-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-2xl font-black tracking-tight text-white">Season-by-Season Archives</h2>
+          <p class="text-sm text-slate-400">Select any season from 2007–2025 to view final standings, divisions, and points for.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="archive-year-select" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Season:</label>
+          <select id="archive-year-select" class="rounded-xl border border-slate-700 bg-[#1e293b] px-4 py-2 text-sm font-bold text-amber-400 focus:border-amber-500 focus:outline-none">
+            <!-- Populated by JS -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick Year Pills -->
+      <div id="archive-pills" class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Selected Season Detail View -->
+      <div id="archive-content" class="space-y-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 4: CONSTITUTION & LEAGUE LORE
+         ========================================== -->
+    <section id="tab-lore" class="tab-panel hidden fade-in space-y-6">
+      <div>
+        <h2 class="text-2xl font-black tracking-tight text-white">Constitution &amp; League Lore</h2>
+        <p class="text-sm text-slate-400">The unwritten laws, governance structure, platform timeline, and infamous S&amp;D moments.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- Governance & Rules -->
+        <div class="rounded-2xl border border-slate-700/70 bg-[#1e293b] p-6 shadow-xl space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">League Constitution &amp; Governance</h3>
+          </div>
+
+          <div class="space-y-4">
+            <div class="rounded-xl border border-slate-700/60 bg-slate-900/60 p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Signature Rule</div>
+              <h4 class="mt-1 font-bold text-white">The &ldquo;IC&rdquo; (Injury Contingency) Rule</h4>
+              <p class="mt-1 text-sm text-slate-300">
+                Before kickoff, owners may email/message the league declaring a backup starter for a game-time decision using the classic formula: <span class="font-mono text-amber-300">&ldquo;If not [Player A], then [Player B].&rdquo;</span>
+              </p>
+            </div>
+            <div class="rounded-xl border border-slate-700/60 bg-slate-900/60 p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Administration</div>
+              <h4 class="mt-1 font-bold text-white">Tri-Commissionership &amp; Voting</h4>
+              <p class="mt-1 text-sm text-slate-300">
+                Historically stewarded by the Tri-Commissionership of <strong>Michael Kim</strong>, <strong>Tom Gratian</strong>, and <strong>Ben Seider</strong>. Any league rule change requires a <strong>6/10 majority vote</strong>.
+              </p>
+            </div>
+            <div class="rounded-xl border border-slate-700/60 bg-slate-900/60 p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Buy-In &amp; Pot</div>
+              <h4 class="mt-1 font-bold text-white">$50 Entry Fee &bull; $500 Total Pot</h4>
+              <p class="mt-1 text-sm text-slate-300">
+                Standard payouts reward 1st, 2nd, and 3rd place (e.g., <strong>$286 / $143 / $71</strong> in the ESPN no-fee era), with a 4-team championship bracket and 6-team consolation bracket.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Platform Timeline -->
+        <div class="rounded-2xl border border-slate-700/70 bg-[#1e293b] p-6 shadow-xl space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Platform Timeline</h3>
+          </div>
+
+          <ol class="relative ml-3 space-y-5 border-l border-slate-700">
+            <li class="ml-6">
+              <span class="absolute -left-2 flex h-4 w-4 items-center justify-center rounded-full bg-slate-900 ring-2 ring-sky-400"></span>
+              <div class="text-xs font-bold uppercase tracking-wider text-sky-400">2001 &ndash; 2006</div>
+              <h4 class="font-bold text-white">ESPN Era I (The T-Shirt Era)</h4>
+              <p class="mt-1 text-sm text-slate-300">Founding seasons on ESPN where champions received an S&amp;D t-shirt, culminating in Christopher Kraig's historic 2004–2006 three-peat.</p>
+            </li>
+            <li class="ml-6">
+              <span class="absolute -left-2 flex h-4 w-4 items-center justify-center rounded-full bg-slate-900 ring-2 ring-emerald-400"></span>
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">2007 &ndash; 2019</div>
+              <h4 class="font-bold text-white">CBS Sportsline Era</h4>
+              <p class="mt-1 text-sm text-slate-300">13 full seasons in the Seduce &amp; Destroy divisions (starting with the 16-game incl. playoffs format in '07–'09 before moving to 12-game regular seasons in 2010).</p>
+            </li>
+            <li class="ml-6">
+              <span class="absolute -left-2 flex h-4 w-4 items-center justify-center rounded-full bg-slate-900 ring-2 ring-slate-500"></span>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">2020</div>
+              <h4 class="font-bold text-white">COVID-19 Hiatus</h4>
+              <p class="mt-1 text-sm text-slate-300">No season recorded amid NFL schedule uncertainty, opt-outs, and CBS hosting fee concerns.</p>
+            </li>
+            <li class="ml-6">
+              <span class="absolute -left-2 flex h-4 w-4 items-center justify-center rounded-full bg-slate-900 ring-2 ring-amber-400"></span>
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-400">2021 &ndash; Present</div>
+              <h4 class="font-bold text-white">ESPN Era II (The Draft Outage Exodus)</h4>
+              <p class="mt-1 text-sm text-slate-300">Following the massive <strong>September 7, 2021 CBS draft server outage</strong>, S&amp;D executed an emergency move back to ESPN—where the league remains today.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Infamous Lore Cards -->
+      <div class="rounded-2xl border border-slate-700/70 bg-[#1e293b] p-6 shadow-xl">
+        <div class="mb-5 flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/15 text-rose-400">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">Infamous Moments &amp; League Lore</h3>
+            <p class="text-xs text-slate-400">The stories that still get brought up in the group chat every August</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-xl border border-slate-700/60 bg-slate-900/60 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-rose-400">Early Era</div>
+            <h4 class="mt-1 font-bold text-white">Ballbusterz &ldquo;PEDs&rdquo;</h4>
+            <p class="mt-1 text-sm text-slate-300">A short-lived franchise famously booted from S&amp;D after just one season for alleged &ldquo;PED&rdquo; violations.</p>
+          </div>
+          <div class="rounded-xl border border-slate-700/60 bg-slate-900/60 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400">2010 Playoffs</div>
+            <h4 class="mt-1 font-bold text-white">Ca$hmoney's 180.2-Pt Week</h4>
+            <p class="mt-1 text-sm text-slate-300">Michael Kim dropped a jaw-dropping <strong>180.2 points</strong> in Round 2 of the 2010 consolation bracket—one of the highest single weeks ever recorded in S&amp;D.</p>
+          </div>
+          <div class="rounded-xl border border-slate-700/60 bg-slate-900/60 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">2011 Finals</div>
+            <h4 class="mt-1 font-bold text-white">Tebow-Gate</h4>
+            <p class="mt-1 text-sm text-slate-300">Ben Seider's 7-5 <em>Mayan Warriors</em> upset Tom Neely (242.8–236.6) while 11-1 <em>Ca$hmoney Kim$tein</em> settled for 3rd.</p>
+          </div>
+          <div class="rounded-xl border border-slate-700/60 bg-slate-900/60 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-400">2013 Finals</div>
+            <h4 class="mt-1 font-bold text-white">Justin Tucker's 6-FG MNF</h4>
+            <p class="mt-1 text-sm text-slate-300">Tony Barnes rode Justin Tucker's legendary 6-field-goal Monday Night Football performance (incl. a 61-yarder) past Jed Untereker.</p>
+          </div>
+          <div class="rounded-xl border border-slate-700/60 bg-slate-900/60 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-purple-400">2015 Season</div>
+            <h4 class="mt-1 font-bold text-white">Pointsgate</h4>
+            <p class="mt-1 text-sm text-slate-300">A mid-season scoring controversy in 2015 before Tom Gratian exploded for 287.7 playoff points to claim his first title.</p>
+          </div>
+          <div class="rounded-xl border border-slate-700/60 bg-slate-900/60 p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Infamy Record</div>
+            <h4 class="mt-1 font-bold text-white">Modesto 69ers' Darkest Days</h4>
+            <p class="mt-1 text-sm text-slate-300">Before winning 3 titles, Tom Gratian endured a <strong>955.8-pt season (2011)</strong> and a <strong>-91.7 blowout loss (2007)</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+    <p>Seduce &amp; Destroy (S&amp;D) Fantasy Football League &bull; Est. 2001 &bull; 25th Anniversary Archive</p>
+  </footer>
+
+  <!-- Data & Interactivity Script -->
+  <script>
+    // 1. Hall of Champions Data (2001–2025)
+    const CHAMPIONS = [
+      { year: 2025, owner: "Jade Van Doren", platform: "ESPN", era: "ESPN", note: "Ven Francisco Vagerators (8-5); 2nd title def. Jan Zeman (8-5)", hasArchive: true },
+      { year: 2024, owner: "Michael Kim", platform: "ESPN", era: "ESPN", note: "Cashmoney Kimstein (7-6); back-to-back / 3rd title def. Nate Faerber (8-5)", hasArchive: true },
+      { year: 2023, owner: "Michael Kim", platform: "ESPN", era: "ESPN", note: "Cashmoney Kimstein (9-4); def. Nate Faerber (9-4)", hasArchive: true },
+      { year: 2022, owner: "Tom Neely", platform: "ESPN", era: "ESPN", note: "Brooklyn Seventies (7-6); def. Jan Zeman (10-3)", hasArchive: true },
+      { year: 2021, owner: "Tony Barnes", platform: "ESPN", era: "ESPN", note: "Medford Mayhem Barnes (11-2); def. Ben Seider ($286/$143/$71)", hasArchive: true },
+      { year: 2020, owner: "Hiatus (COVID-19)", platform: "—", era: "NONE", note: "No season recorded", hasArchive: false },
+      { year: 2019, owner: "Tom Gratian", platform: "CBS Sportsline", era: "CBS", note: "Modesto 69ers (8-4); def. Michael Kim in finals", hasArchive: true },
+      { year: 2018, owner: "Michael Kim", platform: "CBS Sportsline", era: "CBS", note: "Ca$hmoney Kim$tein (7-5); 1st career title (227.0 pts)", hasArchive: true },
+      { year: 2017, owner: "Tom Gratian", platform: "CBS Sportsline", era: "CBS", note: "Modesto 69ers (8-4); def. Michael Kim ($200/$100/$50)", hasArchive: true },
+      { year: 2016, owner: "Jan Zeman", platform: "CBS Sportsline", era: "CBS", note: "Burlingame Gratian Haters (8-4); 3rd career title (Zeke)", hasArchive: true },
+      { year: 2015, owner: "Tom Gratian", platform: "CBS Sportsline", era: "CBS", note: "Modesto 69ers (8-4); 287.7 playoff pts def. Jed Untereker (179.7)", hasArchive: true },
+      { year: 2014, owner: "Jed Untereker", platform: "CBS Sportsline", era: "CBS", note: "El Chuco Ron Mexico All Stars (8-4); 2nd career title", hasArchive: true },
+      { year: 2013, owner: "Tony Barnes", platform: "CBS Sportsline", era: "CBS", note: "Medford Marauders (7-5); def. Jed Untereker (Justin Tucker 6-FG MNF game)", hasArchive: true },
+      { year: 2012, owner: "Jade Van Doren", platform: "CBS Sportsline", era: "CBS", note: "$eychelles $natchfuckerz (9-3); def. Tom Neely ($120/$60/$20)", hasArchive: true },
+      { year: 2011, owner: "Ben Seider", platform: "CBS Sportsline", era: "CBS", note: "Mayan Warriors (7-5); \"Tebow-gate\" (242.8 pts) def. Tom Neely (236.6)", hasArchive: true },
+      { year: 2010, owner: "Nate Faerber", platform: "CBS Sportsline", era: "CBS", note: "Vikings' Love Boat (7-5); def. Jan Zeman (175.0–169.9)", hasArchive: true },
+      { year: 2009, owner: "Jan Zeman", platform: "CBS Sportsline", era: "CBS", note: "New York Gratian Haters (8-8); def. Tom Gratian (214.5–178.0)", hasArchive: true },
+      { year: 2008, owner: "Jed Untereker", platform: "CBS Sportsline", era: "CBS", note: "Logan Square Simple Jacks (10-6); def. Nate Faerber (231.4–217.6)", hasArchive: true },
+      { year: 2007, owner: "Ben Seider", platform: "CBS Sportsline", era: "CBS", note: "The Invincibles (11-5); def. Christopher Kraig (14-2) by 2.9 pts (202.0–199.1)", hasArchive: true },
+      { year: 2006, owner: "Christopher Kraig", platform: "ESPN", era: "ESPN", note: "3rd of 3-peat", hasArchive: false },
+      { year: 2005, owner: "Christopher Kraig", platform: "ESPN", era: "ESPN", note: "2nd of 3-peat", hasArchive: false },
+      { year: 2004, owner: "Christopher Kraig", platform: "ESPN", era: "ESPN", note: "1st of 3-peat", hasArchive: false },
+      { year: 2003, owner: "Unconfirmed (Tom Neely?)", platform: "ESPN", era: "ESPN", note: "Only remaining unconfirmed year", hasArchive: false },
+      { year: 2002, owner: "Ben Seider", platform: "ESPN", era: "ESPN", note: "Rookie-year title", hasArchive: false },
+      { year: 2001, owner: "Jan Zeman", platform: "ESPN", era: "ESPN", note: "Inaugural season (t-shirt era)", hasArchive: false },
+    ];
+
+    // 2. Owner Profiles Data
+    const OWNERS = [
+      { name: "Michael Kim", titles: 3, years: "2018, 2023, 2024", tenure: "2001–Present", status: "Active", teams: "Cashmoney Kimstein / Ca$hmoney Kim$tein" },
+      { name: "Tom Gratian", titles: 3, years: "2015, 2017, 2019", tenure: "2001–Present", status: "Active", teams: "Modesto 69ers" },
+      { name: "Jan Zeman", titles: 3, years: "2001, 2009, 2016", tenure: "2001–Present", status: "Active", teams: "Burlingame Gratian Haters / Drake Mayes / VegasBabys / Caleb Williams's" },
+      { name: "Ben Seider", titles: 3, years: "2002, 2007, 2011", tenure: "2002–Present", status: "Active", teams: "The Invincibles / Mayan Warriors / Santa Cruz Slaters / The Underdawgs" },
+      { name: "Christopher Kraig", titles: 3, years: "2004, 2005, 2006", tenure: "2001–2012", status: "Retired", teams: "Philadelphia Ice Storm / Philadelphia Phillies!" },
+      { name: "Jed Untereker", titles: 2, years: "2008, 2014", tenure: "2001–Present", status: "Active", teams: "Logan Square Simple Jacks / El Chuco Ron Mexico All Stars / El 915 Nightrain" },
+      { name: "Tony Barnes", titles: 2, years: "2013, 2021", tenure: "2001–Present", status: "Active", teams: "Medford Marauders / Medford Mayhem Barnes" },
+      { name: "Jade Van Doren", titles: 2, years: "2012, 2025", tenure: "2001–Present", status: "Active", teams: "Lo$ Angele$ Smackdownz / $an Franci$co $natchfuckerz / Ven Francisco Vagerators" },
+      { name: "Nate Faerber", titles: 1, years: "2010", tenure: "2001–Present", status: "Active", teams: "Vikings' Love Boat / Classic MacGrubers / No Means No! / 300 Club" },
+      { name: "Tom Neely", titles: 1, years: "2022", tenure: "2001–Present", status: "Active", teams: "N.Y. / Brookline / Brooklyn Big Surprise! / Brooklyn Seventies / Pink Pony FC" },
+      { name: "Bill \"Snoop\" Kelsey", titles: 0, years: "—", tenure: "2013–Present", status: "Active", teams: "Mofo Beetleroaches / Mo Faux Beetleroaches / Team Snoop / Team Pizza Pie" },
+    ];
+
+    // 3. Season-by-Season Archives (2007–2025)
+    const ARCHIVES = {
+      "2025": {
+        platform: "ESPN",
+        format: "Final Standings (1–10)",
+        champion: "Jade Van Doren (Ven Francisco Vagerators)",
+        table: [
+          { rank: 1, team: "Ven Francisco Vagerators", owner: "Jade Van Doren", record: "8-5" },
+          { rank: 2, team: "Burlingame Drake Mayes", owner: "Jan Zeman", record: "8-5" },
+          { rank: 3, team: "Cashmoney Kimstein", owner: "Michael Kim", record: "8-5" },
+          { rank: 4, team: "Medford Mayhem Barnes", owner: "Tony Barnes", record: "10-3" },
+          { rank: 5, team: "Modesto 69ers", owner: "Tom Gratian", record: "5-8" },
+          { rank: 6, team: "Santa Cruz The Underdawgs", owner: "Ben Seider", record: "7-6" },
+          { rank: 7, team: "300 Club", owner: "Nate Faerber", record: "4-9" },
+          { rank: 8, team: "El 915 Nightrain", owner: "Jed Untereker", record: "7-6" },
+          { rank: 9, team: "Pink Pony Football Club", owner: "Tom Neely", record: "5-8" },
+          { rank: 10, team: "Mo Faux Beetleroaches", owner: "Bill Kelsey", record: "3-10" },
+        ]
+      },
+      "2024": {
+        platform: "ESPN",
+        format: "Final Standings (1–10)",
+        champion: "Michael Kim (Cashmoney Kimstein)",
+        table: [
+          { rank: 1, team: "Cashmoney Kimstein", owner: "Michael Kim", record: "7-6" },
+          { rank: 2, team: "300 Club", owner: "Nate Faerber", record: "8-5" },
+          { rank: 3, team: "Brooklyn Seventies", owner: "Tom Neely", record: "7-6" },
+          { rank: 4, team: "Santa Cruz The Underdawgs", owner: "Ben Seider", record: "11-2" },
+          { rank: 5, team: "Ven Francisco Vagerators", owner: "Jade Van Doren", record: "6-7" },
+          { rank: 6, team: "El 915 Nightrain", owner: "Jed Untereker", record: "6-7" },
+          { rank: 7, team: "Modesto 69ers", owner: "Tom Gratian", record: "5-8" },
+          { rank: 8, team: "Mo Faux Beetleroaches", owner: "Bill Kelsey", record: "7-6" },
+          { rank: 9, team: "Burlingame Drake Mayes", owner: "Jan Zeman", record: "5-8" },
+          { rank: 10, team: "Medford Mayhem Barnes", owner: "Tony Barnes", record: "3-10" },
+        ]
+      },
+      "2023": {
+        platform: "ESPN",
+        format: "Final Standings (1–10)",
+        champion: "Michael Kim (Cashmoney Kimstein)",
+        table: [
+          { rank: 1, team: "Cashmoney Kimstein", owner: "Michael Kim", record: "9-4" },
+          { rank: 2, team: "300 Club", owner: "Nate Faerber", record: "9-4" },
+          { rank: 3, team: "Los Francisco SF'ers", owner: "Jade Van Doren", record: "8-5" },
+          { rank: 4, team: "Mo Faux Beetleroaches", owner: "Bill Kelsey", record: "8-5" },
+          { rank: 5, team: "Modesto 69ers", owner: "Tom Gratian", record: "6-7" },
+          { rank: 6, team: "Medford Mayhem Barnes", owner: "Tony Barnes", record: "5-8" },
+          { rank: 7, team: "Sanda Cruz The Underdawgs", owner: "Ben Seider", record: "7-6" },
+          { rank: 8, team: "Brooklyn Seventies", owner: "Tom Neely", record: "5-8" },
+          { rank: 9, team: "El 915 Nightrain", owner: "Jed Untereker", record: "5-8" },
+          { rank: 10, team: "Burlingame Caleb Williams's", owner: "Jan Zeman", record: "3-10" },
+        ]
+      },
+      "2022": {
+        platform: "ESPN",
+        format: "Final Standings (1–10)",
+        champion: "Tom Neely (Brooklyn Seventies)",
+        table: [
+          { rank: 1, team: "Brooklyn Seventies", owner: "Tom Neely", record: "7-6" },
+          { rank: 2, team: "Burlingame VegasBabys", owner: "Jan Zeman", record: "10-3" },
+          { rank: 3, team: "El 915 Nightrain", owner: "Jed Untereker", record: "8-5" },
+          { rank: 4, team: "300 Club", owner: "Nate Faerber", record: "7-6" },
+          { rank: 5, team: "Los Francisco SF'ers", owner: "Jade Van Doren", record: "6-7" },
+          { rank: 6, team: "Cashmoney Kimstein", owner: "Michael Kim", record: "6-7" },
+          { rank: 7, team: "Modesto 69ers", owner: "Tom Gratian", record: "5-8" },
+          { rank: 8, team: "Sanda Cruz The Underdawgs", owner: "Ben Seider", record: "6-7" },
+          { rank: 9, team: "Medford Mayhem Barnes", owner: "Tony Barnes", record: "5-8" },
+          { rank: 10, team: "Team Pizza Pie", owner: "Bill Kelsey", record: "5-8" },
+        ]
+      },
+      "2021": {
+        platform: "ESPN",
+        format: "Final Standings (1–10)",
+        champion: "Tony Barnes (Medford Mayhem Barnes)",
+        table: [
+          { rank: 1, team: "Medford Mayhem Barnes", owner: "Tony Barnes", record: "11-2" },
+          { rank: 2, team: "Sanda Cruz The Underdawgs", owner: "Ben Seider", record: "8-5" },
+          { rank: 3, team: "Burlingame ShetFunkPiz", owner: "Jan Zeman", record: "7-6" },
+          { rank: 4, team: "El 915 Nightrain", owner: "Jed Untereker", record: "9-4" },
+          { rank: 5, team: "Modesto 69ers", owner: "Tom Gratian", record: "6-7" },
+          { rank: 6, team: "Cashmoney Kimstein", owner: "Michael Kim", record: "6-7" },
+          { rank: 7, team: "300 Club", owner: "Nate Faerber", record: "7-6" },
+          { rank: 8, team: "Brooklyn Seventies", owner: "Tom Neely", record: "3-10" },
+          { rank: 9, team: "Los Francisco SF'ers", owner: "Jade Van Doren", record: "4-9" },
+          { rank: 10, team: "Team Snoop", owner: "Bill Kelsey", record: "4-9" },
+        ]
+      },
+      "2019": {
+        platform: "CBS Sportsline",
+        format: "Regular Season Divisions",
+        champion: "Tom Gratian (Modesto 69ers)",
+        divisions: {
+          "Seduce Division": [
+            { team: "Burlingame Gratian Haters", owner: "Jan Zeman", record: "10-2", pf: "1423.3" },
+            { team: "Ca$hmoney Kim$tein", owner: "Michael Kim", record: "8-4", pf: "1410.1" },
+            { team: "Los Untereker Bros", owner: "Jed Untereker", record: "5-7", pf: "1195.2" },
+            { team: "Santa Cruz Slaters", owner: "Ben Seider", record: "4-8", pf: "1149.9" },
+            { team: "300 Club", owner: "Nate Faerber", record: "2-10", pf: "1163.8" },
+          ],
+          "Destroy Division": [
+            { team: "Modesto 69ers", owner: "Tom Gratian", record: "8-4", pf: "1666.7" },
+            { team: "Mofo Beetleroaches", owner: "Bill Kelsey", record: "8-4", pf: "1444.4" },
+            { team: "Brooklyn Big Surprise!", owner: "Tom Neely", record: "7-5", pf: "1327.0" },
+            { team: "Medford Marauders", owner: "Tony Barnes", record: "4-8", pf: "1245.4" },
+            { team: "$an Franci$co $natchfuckerz", owner: "Jade Van Doren", record: "4-8", pf: "1229.6" },
+          ]
+        }
+      },
+      "2018": {
+        platform: "CBS Sportsline",
+        format: "Regular Season Divisions",
+        champion: "Michael Kim (Ca$hmoney Kim$tein)",
+        divisions: {
+          "Destroy Division": [
+            { team: "Mofo Beetleroaches", owner: "Bill Kelsey", record: "8-4", pf: "1612.8" },
+            { team: "Modesto 69ers", owner: "Tom Gratian", record: "6-6", pf: "1444.3" },
+            { team: "Brooklyn Big Surprise!", owner: "Tom Neely", record: "6-6", pf: "1414.1" },
+            { team: "Medford Marauders", owner: "Tony Barnes", record: "5-7", pf: "1226.1" },
+            { team: "$an Franci$co $natchfuckerz", owner: "Jade Van Doren", record: "5-7", pf: "1230.9" },
+          ],
+          "Seduce Division": [
+            { team: "The Gratian Cajustes", owner: "Jan Zeman", record: "8-4", pf: "1529.4" },
+            { team: "300 Club", owner: "Nate Faerber", record: "8-4", pf: "1398.6" },
+            { team: "Ca$hmoney Kim$tein", owner: "Michael Kim", record: "7-5", pf: "1551.5" },
+            { team: "Santa Cruz Slaters", owner: "Ben Seider", record: "5-7", pf: "1361.0" },
+            { team: "El Chuco Ron Mexico All Stars", owner: "Jed Untereker", record: "2-10", pf: "1251.6" },
+          ]
+        }
+      },
+      "2017": {
+        platform: "CBS Sportsline",
+        format: "Regular Season Divisions",
+        champion: "Tom Gratian (Modesto 69ers)",
+        divisions: {
+          "Destroy Division": [
+            { team: "Modesto 69ers", owner: "Tom Gratian", record: "8-4", pf: "1233.7" },
+            { team: "$an Franci$co $natchfuckerz", owner: "Jade Van Doren", record: "8-4", pf: "1049.8" },
+            { team: "Medford Marauders", owner: "Tony Barnes", record: "7-5", pf: "1051.3" },
+            { team: "Mofo Beetleroaches", owner: "Bill Kelsey", record: "4-8", pf: "1048.6" },
+            { team: "Brooklyn Big Surprise!", owner: "Tom Neely", record: "4-8", pf: "1064.3" },
+          ],
+          "Seduce Division": [
+            { team: "Ca$hmoney Kim$tein", owner: "Michael Kim", record: "8-4", pf: "1171.3" },
+            { team: "El Chuco Ron Mexico All Stars", owner: "Jed Untereker", record: "7-5", pf: "1195.0" },
+            { team: "Santa Cruz Slaters", owner: "Ben Seider", record: "6-6", pf: "1118.1" },
+            { team: "300 Club", owner: "Nate Faerber", record: "4-8", pf: "987.1" },
+            { team: "Burlingame Gratian Haters (sq)", owner: "Jan Zeman", record: "4-8", pf: "1091.5" },
+          ]
+        }
+      },
+      "2016": {
+        platform: "CBS Sportsline",
+        format: "Regular Season Divisions",
+        champion: "Jan Zeman (Burlingame Gratian Haters)",
+        divisions: {
+          "Destroy Division": [
+            { team: "$an Franci$co $natchfuckerz", owner: "Jade Van Doren", record: "8-4", pf: "1177.7" },
+            { team: "Shiva Winners", owner: "Ben Seider", record: "7-5", pf: "1122.8" },
+            { team: "Brookline Big Surprise!", owner: "Tom Neely", record: "6-6", pf: "1250.8" },
+            { team: "Mofo Beetleroaches", owner: "Bill Kelsey", record: "3-9", pf: "1147.0" },
+            { team: "Medford Marauders", owner: "Tony Barnes", record: "3-9", pf: "1010.4" },
+          ],
+          "Seduce Division": [
+            { team: "Bernal B*tches", owner: "Ben Seider", record: "8-4", pf: "1161.5" },
+            { team: "Burlingame Gratian Haters (sq)", owner: "Jan Zeman", record: "8-4", pf: "1282.0" },
+            { team: "300 Club", owner: "Nate Faerber", record: "6-6", pf: "1106.5" },
+            { team: "El Chuco Ron Mexico All Stars", owner: "Jed Untereker", record: "6-6", pf: "1232.6" },
+            { team: "Ca$hmoney Kim$tein", owner: "Michael Kim", record: "5-7", pf: "1086.8" },
+          ]
+        }
+      },
+      "2015": {
+        platform: "CBS Sportsline",
+        format: "Regular Season Divisions",
+        champion: "Tom Gratian (Modesto 69ers)",
+        divisions: {
+          "Destroy Division": [
+            { team: "Modesto 69ers", owner: "Tom Gratian", record: "8-4", pf: "1169.7" },
+            { team: "Brookline Big Surprise!", owner: "Tom Neely", record: "6-6", pf: "1231.5" },
+            { team: "$an Franci$co $natchfuckerz", owner: "Jade Van Doren", record: "5-7", pf: "1086.1" },
+            { team: "Mofo Beetleroaches", owner: "Bill Kelsey", record: "5-7", pf: "979.6" },
+            { team: "Medford Marauders", owner: "Tony Barnes", record: "5-7", pf: "1003.6" },
+          ],
+          "Seduce Division": [
+            { team: "El Chuco Ron Mexico All Stars", owner: "Jed Untereker", record: "9-3", pf: "1247.0" },
+            { team: "Ca$hmoney Kim$tein", owner: "Michael Kim", record: "7-5", pf: "1283.6" },
+            { team: "Burlingame Gratian Haters (sq)", owner: "Jan Zeman", record: "6-6", pf: "1084.3" },
+            { team: "Bernal B*tches", owner: "Ben Seider", record: "5-7", pf: "1078.9" },
+            { team: "300 Club", owner: "Nate Faerber", record: "4-8", pf: "1051.2" },
+          ]
+        }
+      },
+      "2014": {
+        platform: "CBS Sportsline",
+        format: "Regular Season Divisions",
+        champion: "Jed Untereker (El Chuco Ron Mexico All Stars)",
+        divisions: {
+          "Destroy Division": [
+            { team: "Brookline Big Surprise!", owner: "Tom Neely", record: "8-4", pf: "1329.4" },
+            { team: "$an Franci$co $natchfuckerz", owner: "Jade Van Doren", record: "8-4", pf: "1290.2" },
+            { team: "Mofo Beetleroaches", owner: "Bill Kelsey", record: "7-5", pf: "1161.9" },
+            { team: "Modesto 69ers", owner: "Tom Gratian", record: "5-7", pf: "1093.1" },
+            { team: "Medford Marauders", owner: "Tony Barnes", record: "2-10", pf: "1022.3" },
+          ],
+          "Seduce Division": [
+            { team: "Ca$hmoney Kim$tein", owner: "Michael Kim", record: "10-2", pf: "1296.6" },
+            { team: "El Chuco Ron Mexico All Stars", owner: "Jed Untereker", record: "8-4", pf: "1172.3" },
+            { team: "Bernal B*tches", owner: "Ben Seider", record: "5-7", pf: "1171.6" },
+            { team: "300 Club", owner: "Nate Faerber", record: "5-7", pf: "1082.1" },
+            { team: "Burlingame Gratian Haters (sq)", owner: "Jan Zeman", record: "2-10", pf: "1024.3" },
+          ]
+        }
+      },
+      "2013": {
+        platform: "CBS Sportsline",
+        format: "Regular Season Divisions",
+        champion: "Tony Barnes (Medford Marauders)",
+        divisions: {
+          "Destroy Division": [
+            { team: "Medford Marauders", owner: "Tony Barnes", record: "7-5", pf: "1227.6" },
+            { team: "Mofo Beetleroaches", owner: "Bill Kelsey", record: "7-5", pf: "1199.2" },
+            { team: "$an Franci$co $natchfuckerz", owner: "Jade Van Doren", record: "6-6", pf: "1231.0" },
+            { team: "Modesto 69ers", owner: "Tom Gratian", record: "6-6", pf: "1225.0" },
+            { team: "Brookline Big Surprise!", owner: "Tom Neely", record: "4-8", pf: "1109.9" },
+          ],
+          "Seduce Division": [
+            { team: "300 Club", owner: "Nate Faerber", record: "8-4", pf: "1172.4" },
+            { team: "Ca$hmoney Kim$tein", owner: "Michael Kim", record: "8-4", pf: "1301.4" },
+            { team: "El Chuco Ron Mexico All Stars", owner: "Jed Untereker", record: "7-5", pf: "1104.4" },
+            { team: "Bernal B*tches", owner: "Ben Seider", record: "4-8", pf: "1207.7" },
+            { team: "San Mateo Gratian Haters (sq)", owner: "Jan Zeman", record: "3-9", pf: "1091.9" },
+          ]
+        }
+      },
+      "2012": {
+        platform: "CBS Sportsline",
+        format: "Regular Season Divisions",
+        champion: "Jade Van Doren ($eychelles $natchfuckerz)",
+        divisions: {
+          "Destroy Division": [
+            { team: "$eychelles $natchfuckerz", owner: "Jade Van Doren", record: "9-3", pf: "1296.4" },
+            { team: "Brookline Big Surprise!", owner: "Tom Neely", record: "8-4", pf: "1229.5" },
+            { team: "Modesto 69ers", owner: "Tom Gratian", record: "7-5", pf: "1212.5" },
+            { team: "No Means No!", owner: "Nate Faerber", record: "6-6", pf: "1225.0" },
+            { team: "Medford Marauders", owner: "Tony Barnes", record: "4-8", pf: "1044.8" },
+          ],
+          "Seduce Division": [
+            { team: "Ca$hmoney Kim$tein", owner: "Michael Kim", record: "7-5", pf: "1206.7" },
+            { team: "Mayan Warriors", owner: "Ben Seider", record: "6-6", pf: "1215.2" },
+            { team: "Philadelphia Ice Storm", owner: "Christopher Kraig", record: "6-6", pf: "1126.9" },
+            { team: "NY Gratian Haters (sq)", owner: "Jan Zeman", record: "5-7", pf: "1094.5" },
+            { team: "El Chuco Ron Mexico All Stars", owner: "Jed Untereker", record: "2-10", pf: "979.3" },
+          ]
+        }
+      },
+      "2011": {
+        platform: "CBS Sportsline",
+        format: "Regular Season Divisions",
+        champion: "Ben Seider (Mayan Warriors)",
+        divisions: {
+          "Destroy Division": [
+            { team: "Lo$ Angele$ Smackdownz", owner: "Jade Van Doren", record: "9-3", pf: "1229.3" },
+            { team: "Brookline Big Surprise!", owner: "Tom Neely", record: "7-5", pf: "1249.4" },
+            { team: "Medford Marauders", owner: "Tony Barnes", record: "6-6", pf: "1030.2" },
+            { team: "Classic MacGrubers", owner: "Nate Faerber", record: "4-8", pf: "1067.8" },
+            { team: "Modesto 69ers", owner: "Tom Gratian", record: "4-8", pf: "955.8" },
+          ],
+          "Seduce Division": [
+            { team: "Ca$hmoney Kim$tein", owner: "Michael Kim", record: "11-1", pf: "1349.5" },
+            { team: "Mayan Warriors", owner: "Ben Seider", record: "7-5", pf: "1344.0" },
+            { team: "Fire Andy Reid", owner: "Jed Untereker", record: "5-7", pf: "1113.3" },
+            { team: "Philadelphia Ice Storm", owner: "Christopher Kraig", record: "5-7", pf: "1168.2" },
+            { team: "NY Gratian Haters (sq)", owner: "Jan Zeman", record: "2-10", pf: "1039.4" },
+          ]
+        }
+      },
+      "2010": {
+        platform: "CBS Sportsline",
+        format: "Regular Season Divisions",
+        champion: "Nate Faerber (Vikings' Love Boat)",
+        divisions: {
+          "Destroy Division": [
+            { team: "Brookline Big Surprise!", owner: "Tom Neely", record: "9-3", pf: "1245.2" },
+            { team: "Vikings' Love Boat", owner: "Nate Faerber", record: "7-5", pf: "1281.8" },
+            { team: "Modesto 69ers", owner: "Tom Gratian", record: "6-6", pf: "1080.2" },
+            { team: "Lo$ Angele$ Smackdownz", owner: "Jade Van Doren", record: "6-6", pf: "961.9" },
+            { team: "Medford Marauders", owner: "Tony Barnes", record: "3-9", pf: "1032.0" },
+          ],
+          "Seduce Division": [
+            { team: "Philadelphia Ice Storm", owner: "Christopher Kraig", record: "8-4", pf: "1122.3" },
+            { team: "NY Gratian Haters (sq)", owner: "Jan Zeman", record: "8-4", pf: "1157.7" },
+            { team: "Ca$hmoney Kim$tein", owner: "Michael Kim", record: "6-6", pf: "1191.8" },
+            { team: "Logan Square Nightrain", owner: "Jed Untereker", record: "6-6", pf: "1221.0" },
+            { team: "Undefeated vs. Medford", owner: "Ben Seider", record: "1-11", pf: "1057.5" },
+          ]
+        }
+      },
+      "2009": {
+        platform: "CBS Sportsline",
+        format: "16-Game Divisions (incl. Playoffs)",
+        champion: "Jan Zeman (New York Gratian Haters)",
+        divisions: {
+          "Destroy Division": [
+            { team: "Lo$ Angele$ Smackdownz", owner: "Jade Van Doren", record: "11-5", pf: "1809.5" },
+            { team: "The Invincibles", owner: "Ben Seider", record: "9-7", pf: "1548.3" },
+            { team: "NY Gratian Haters", owner: "Jan Zeman", record: "8-8", pf: "1628.4" },
+            { team: "Brookline Big Surprise!", owner: "Tom Neely", record: "6-10", pf: "1304.4" },
+            { team: "Logan Square Sugar Lumps", owner: "Jed Untereker", record: "4-12", pf: "1393.0" },
+          ],
+          "Seduce Division": [
+            { team: "Philadelphia Ice Storm", owner: "Christopher Kraig", record: "10-6", pf: "1574.3" },
+            { team: "Vikings' Love Boat", owner: "Nate Faerber", record: "9-7", pf: "1573.5" },
+            { team: "Modesto 69ers", owner: "Tom Gratian", record: "9-7", pf: "1575.5" },
+            { team: "Ca$hmoney Kim$tein", owner: "Michael Kim", record: "7-9", pf: "1386.6" },
+            { team: "Medford Marauders", owner: "Tony Barnes", record: "7-9", pf: "1429.5" },
+          ]
+        }
+      },
+      "2008": {
+        platform: "CBS Sportsline",
+        format: "16-Game Divisions (incl. Playoffs)",
+        champion: "Jed Untereker (Logan Square Simple Jacks)",
+        divisions: {
+          "Destroy Division": [
+            { team: "Logan Square Simple Jacks", owner: "Jed Untereker", record: "10-6", pf: "1493.2" },
+            { team: "NY Gratian Haters", owner: "Jan Zeman", record: "10-6", pf: "1450.1" },
+            { team: "The Invincibles", owner: "Ben Seider", record: "9-7", pf: "1495.3" },
+            { team: "N.Y. Big Surprise!", owner: "Tom Neely", record: "7-9", pf: "1563.6" },
+            { team: "Lo$ Angele$ Smackdownz", owner: "Jade Van Doren", record: "7-9", pf: "1333.9" },
+          ],
+          "Seduce Division": [
+            { team: "Vikings' Love Boat", owner: "Nate Faerber", record: "10-6", pf: "1606.4" },
+            { team: "Modesto 69ers", owner: "Tom Gratian", record: "8-8", pf: "1404.4" },
+            { team: "Ca$hmoney Kim$tein", owner: "Michael Kim", record: "7-9", pf: "1485.3" },
+            { team: "Philadelphia Phillies!", owner: "Christopher Kraig", record: "6-10", pf: "1466.1" },
+            { team: "Medford Marauders", owner: "Tony Barnes", record: "6-10", pf: "1288.8" },
+          ]
+        }
+      },
+      "2007": {
+        platform: "CBS Sportsline",
+        format: "16-Game Divisions (incl. Playoffs)",
+        champion: "Ben Seider (The Invincibles)",
+        divisions: {
+          "Destroy Division": [
+            { team: "The Invincibles", owner: "Ben Seider", record: "11-5", pf: "1626.8" },
+            { team: "N.Y. Big Surprise!", owner: "Tom Neely", record: "9-7", pf: "1686.5" },
+            { team: "Lo$ Angele$ Smackdownz", owner: "Jade Van Doren", record: "9-7", pf: "1414.5" },
+            { team: "McLovin's Shagnasties", owner: "Jed Untereker", record: "7-9", pf: "1377.4" },
+            { team: "NY Gratian Haters", owner: "Jan Zeman", record: "6-10", pf: "1328.1" },
+          ],
+          "Seduce Division": [
+            { team: "Philadelphia Ice Storm", owner: "Christopher Kraig", record: "14-2", pf: "1818.7" },
+            { team: "Vikings' Love Boat", owner: "Nate Faerber", record: "9-7", pf: "1466.8" },
+            { team: "Medford Marauders", owner: "Tony Barnes", record: "6-10", pf: "1319.5" },
+            { team: "Modesto 69ers", owner: "Tom Gratian", record: "5-11", pf: "1359.3" },
+            { team: "Ca$hmoney Kim$tein", owner: "Michael Kim", record: "4-12", pf: "1483.0" },
+          ]
+        }
+      }
+    };
+
+    // --- Tab Switching Logic ---
+    const tabButtons = document.querySelectorAll('.nav-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    function switchTab(target) {
+      tabButtons.forEach(btn => {
+        const isActive = btn.dataset.tab === target;
+        btn.className = isActive
+          ? 'nav-tab whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:text-sm bg-amber-500 text-slate-950 shadow-sm'
+          : 'nav-tab whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:text-sm text-slate-300 hover:bg-slate-800 hover:text-white';
+      });
+      tabPanels.forEach(panel => {
+        if (panel.id === `tab-${target}`) {
+          panel.classList.remove('hidden');
+          // re-trigger animation
+          panel.classList.remove('fade-in');
+          void panel.offsetWidth;
+          panel.classList.add('fade-in');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Helper: Jump to a specific season in Archives tab
+    function viewSeason(year) {
+      switchTab('archives');
+      renderArchive(String(year));
+    }
+
+    // --- Render Hall of Champions ---
+    const champsTbody = document.getElementById('champions-tbody');
+    const champSearch = document.getElementById('champ-search');
+    const champEraFilter = document.getElementById('champ-era-filter');
+
+    function renderChampions() {
+      const q = (champSearch.value || '').trim().toLowerCase();
+      const era = champEraFilter.value;
+
+      const filtered = CHAMPIONS.filter(row => {
+        const matchEra = era === 'ALL' || row.era === era;
+        const matchQuery = !q ||
+          String(row.year).includes(q) ||
+          row.owner.toLowerCase().includes(q) ||
+          row.platform.toLowerCase().includes(q) ||
+          row.note.toLowerCase().includes(q);
+        return matchEra && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        champsTbody.innerHTML = `<tr><td colspan="5" class="px-6 py-10 text-center text-sm text-slate-400">No seasons match your filter.</td></tr>`;
+        return;
+      }
+
+      champsTbody.innerHTML = filtered.map(row => {
+        const isHiatus = row.year === 2020;
+        const platformBadge = row.platform === 'ESPN'
+          ? '<span class="rounded-md bg-sky-500/15 px-2 py-0.5 text-xs font-semibold text-sky-400">ESPN</span>'
+          : row.platform === 'CBS Sportsline'
+            ? '<span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-xs font-semibold text-emerald-400">CBS</span>'
+            : '<span class="text-slate-500">—</span>';
+
+        return `
+          <tr class="transition hover:bg-slate-800/60 ${isHiatus ? 'opacity-70' : ''}">
+            <td class="whitespace-nowrap px-4 py-3.5 font-mono text-sm font-bold ${row.year === 2025 ? 'text-amber-400' : 'text-slate-200'} sm:px-6">
+              ${row.year}
+            </td>
+            <td class="px-4 py-3.5 font-semibold ${isHiatus ? 'italic text-slate-400' : 'text-white'} sm:px-6">
+              ${row.owner}
+            </td>
+            <td class="whitespace-nowrap px-4 py-3.5 sm:px-6">${platformBadge}</td>
+            <td class="px-4 py-3.5 text-xs text-slate-300 sm:px-6 sm:text-sm">${row.note}</td>
+            <td class="whitespace-nowrap px-4 py-3.5 text-right sm:px-6">
+              ${row.hasArchive
+                ? `<button onclick="viewSeason('${row.year}')" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-semibold text-amber-400 transition hover:border-amber-500/50 hover:bg-amber-500 hover:text-slate-950">Standings</button>`
+                : `<span class="text-xs text-slate-600">—</span>`}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    champSearch.addEventListener('input', renderChampions);
+    champEraFilter.addEventListener('change', renderChampions);
+
+    // --- Render Owner Profiles ---
+    const ownersGrid = document.getElementById('owners-grid');
+    const ownerFilterBtns = document.querySelectorAll('.owner-filter-btn');
+    let currentOwnerFilter = 'ALL';
+
+    function renderOwners() {
+      const filtered = OWNERS.filter(o => {
+        if (currentOwnerFilter === 'ALL') return true;
+        if (currentOwnerFilter === '3') return o.titles === 3;
+        if (currentOwnerFilter === '2') return o.titles === 2;
+        if (currentOwnerFilter === '0-1') return o.titles <= 1;
+        return true;
+      });
+
+      ownersGrid.innerHTML = filtered.map(o => {
+        const trophyIcons = o.titles > 0
+          ? `<span class="text-amber-400 font-black tracking-tight">${'★ '.repeat(o.titles).trim()}</span>`
+          : `<span class="text-slate-500 text-xs font-semibold">Hunting for #1</span>`;
+
+        const ringClass = o.titles === 3
+          ? 'border-amber-500/40 hover:border-amber-400/70'
+          : o.titles === 2
+            ? 'border-emerald-500/30 hover:border-emerald-400/60'
+            : 'border-slate-700/70 hover:border-slate-500';
+
+        const statusBadge = o.status === 'Active'
+          ? '<span class="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-400">Active</span>'
+          : '<span class="rounded-full bg-slate-700/60 px-2 py-0.5 text-[10px] font-bold uppercase text-slate-400">Retired</span>';
+
+        return `
+          <div class="flex flex-col justify-between rounded-2xl border ${ringClass} bg-[#1e293b] p-5 shadow-lg transition hover:-translate-y-0.5">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-lg font-extrabold text-white">${o.name}</h3>
+                  <div class="mt-0.5 flex items-center gap-2 text-xs text-slate-400">
+                    <span>${o.tenure}</span>
+                    ${statusBadge}
+                  </div>
+                </div>
+                <div class="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl bg-slate-900/90 ring-1 ring-slate-700">
+                  <span class="text-lg font-black leading-none ${o.titles === 3 ? 'text-amber-400' : o.titles === 2 ? 'text-emerald-400' : 'text-slate-200'}">${o.titles}</span>
+                  <span class="text-[9px] font-bold uppercase text-slate-400">${o.titles === 1 ? 'Title' : 'Titles'}</span>
+                </div>
+              </div>
+              <div class="mt-3 flex items-center justify-between border-y border-slate-700/60 py-2 text-xs">
+                <span class="font-semibold text-slate-400">Years Won</span>
+                <span class="font-bold text-slate-200">${o.years}</span>
+              </div>
+              <div class="mt-3">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Notable Team Names</div>
+                <p class="mt-1 text-xs leading-relaxed text-slate-300">${o.teams}</p>
+              </div>
+            </div>
+            <div class="mt-4 pt-2 text-right">${trophyIcons}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    ownerFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentOwnerFilter = btn.dataset.ownerFilter;
+        ownerFilterBtns.forEach(b => {
+          b.className = b === btn
+            ? 'owner-filter-btn rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950'
+            : 'owner-filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-800';
+        });
+        renderOwners();
+      });
+    });
+
+    // --- Render Season-by-Season Archives ---
+    const archiveYears = Object.keys(ARCHIVES).sort((a, b) => Number(b) - Number(a));
+    const archiveSelect = document.getElementById('archive-year-select');
+    const archivePills = document.getElementById('archive-pills');
+    const archiveContent = document.getElementById('archive-content');
+
+    archiveSelect.innerHTML = archiveYears.map(y => `<option value="${y}">${y} (${ARCHIVES[y].platform})</option>`).join('');
+
+    function renderArchivePills(activeYear) {
+      archivePills.innerHTML = archiveYears.map(y => {
+        const isActive = y === activeYear;
+        return `<button onclick="renderArchive('${y}')" class="whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+          isActive
+            ? 'bg-amber-500 text-slate-950 shadow'
+            : 'border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white'
+        }">${y}</button>`;
+      }).join('');
+    }
+
+    function renderArchive(year) {
+      const data = ARCHIVES[year];
+      if (!data) return;
+      archiveSelect.value = year;
+      renderArchivePills(year);
+
+      let bodyHtml = '';
+      if (data.table) {
+        // ESPN Final Standings 1-10
+        bodyHtml = `
+          <div class="overflow-hidden rounded-2xl border border-slate-700/70 bg-[#1e293b] shadow-xl">
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-left text-sm">
+                <thead>
+                  <tr class="border-b border-slate-700/80 bg-slate-900/70 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    <th class="px-4 py-3 sm:px-6">Finish</th>
+                    <th class="px-4 py-3 sm:px-6">Team</th>
+                    <th class="px-4 py-3 sm:px-6">Owner</th>
+                    <th class="px-4 py-3 text-right sm:px-6">Record</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/80">
+                  ${data.table.map(row => `
+                    <tr class="transition hover:bg-slate-800/60 ${row.rank === 1 ? 'bg-amber-500/10' : ''}">
+                      <td class="px-4 py-3 font-mono font-bold ${row.rank === 1 ? 'text-amber-400' : row.rank === 10 ? 'text-rose-400' : 'text-slate-300'} sm:px-6">
+                        ${row.rank === 1 ? '🏆 1st' : row.rank === 10 ? '10th' : `${row.rank}${row.rank === 2 ? 'nd' : row.rank === 3 ? 'rd' : 'th'}`}
+                      </td>
+                      <td class="px-4 py-3 font-semibold text-white sm:px-6">${row.team}</td>
+                      <td class="px-4 py-3 text-slate-300 sm:px-6">${row.owner}</td>
+                      <td class="px-4 py-3 text-right font-mono font-semibold text-slate-200 sm:px-6">${row.record}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (data.divisions) {
+        // CBS Sportsline Divisions
+        const divEntries = Object.entries(data.divisions);
+        bodyHtml = `
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            ${divEntries.map(([divName, teams]) => `
+              <div class="overflow-hidden rounded-2xl border border-slate-700/70 bg-[#1e293b] shadow-xl">
+                <div class="border-b border-slate-700/80 bg-slate-900/80 px-5 py-3">
+                  <h4 class="text-sm font-extrabold uppercase tracking-wider text-amber-400">${divName}</h4>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full border-collapse text-left text-sm">
+                    <thead>
+                      <tr class="border-b border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                        <th class="px-4 py-2.5">Team</th>
+                        <th class="px-4 py-2.5">Owner</th>
+                        <th class="px-4 py-2.5 text-right">Rec</th>
+                        <th class="px-4 py-2.5 text-right">PF</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/80">
+                      ${teams.map(t => `
+                        <tr class="transition hover:bg-slate-800/60">
+                          <td class="px-4 py-2.5 font-semibold text-white">${t.team}</td>
+                          <td class="px-4 py-2.5 text-xs text-slate-300">${t.owner}</td>
+                          <td class="px-4 py-2.5 text-right font-mono text-xs font-semibold text-slate-200">${t.record}</td>
+                          <td class="px-4 py-2.5 text-right font-mono text-xs text-emerald-400">${t.pf}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      archiveContent.innerHTML = `
+        <div class="flex flex-col gap-2 rounded-2xl border border-slate-700/70 bg-gradient-to-r from-[#1e293b] to-slate-900 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-2xl font-black text-white">${year} Season</span>
+              <span class="rounded-md ${data.platform === 'ESPN' ? 'bg-sky-500/15 text-sky-400' : 'bg-emerald-500/15 text-emerald-400'} px-2 py-0.5 text-xs font-bold">${data.platform}</span>
+            </div>
+            <p class="mt-0.5 text-xs text-slate-400">${data.format}</p>
+          </div>
+          <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs font-semibold text-amber-300">
+            <span class="uppercase tracking-wider text-amber-500">Champion:</span> ${data.champion}
+          </div>
+        </div>
+        ${bodyHtml}
+      `;
+    }
+
+    archiveSelect.addEventListener('change', e => renderArchive(e.target.value));
+
+    // --- Initial Render ---
+    renderChampions();
+    renderOwners();
+    renderArchive('2025');
+  </script>
+</body>
+</html>
